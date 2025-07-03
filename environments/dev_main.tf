@@ -12,16 +12,13 @@ terraform {
     }
   }
 }
-
 provider "azurerm" {
   features {}
 }
-
 resource "azurerm_resource_group" "TFProyectoDataStreaming" {
   name     = "ProyectoDataStreaming"
   location = "West Europe"
 }
-
 resource "azurerm_databricks_workspace" "DBricks" {
   name                = "databricks-Datastreaming"
   resource_group_name = azurerm_resource_group.TFProyectoDataStreaming.name
@@ -31,7 +28,6 @@ resource "azurerm_databricks_workspace" "DBricks" {
     Environment = "development"
   }
 }
-
 provider "databricks" {
   host = azurerm_databricks_workspace.DBricks.workspace_url
 }
@@ -53,13 +49,12 @@ resource "databricks_cluster" "DBricks_cluster" {
   }
 
 }
-
 # Permisos de acceso al cluster (poder attachear un cluster al notebook,...)
 resource "databricks_permissions" "cluster_permissions" {
   cluster_id = databricks_cluster.DBricks_cluster.id
 
   access_control {
-    group_name       = "users"  # grupo "users" incluye a todos los usuarios del workspace
+    group_name       = "users"
     permission_level = "CAN_ATTACH_TO"
   }
 
