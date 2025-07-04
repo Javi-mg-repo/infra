@@ -49,6 +49,16 @@ resource "databricks_cluster" "DBricks_cluster" {
   }
 
 }
+# Dependencias del clúster
+
+resource "databricks_library" "example_library" {
+  cluster_id = databricks_cluster.DBricks_cluster.id
+  maven {
+    coordinates = "com.microsoft.azure:azure-eventhubs-spark_2.12:2.3.21"
+    repo        = "https://mvnrepository.com/artifact/com.microsoft.azure/azure-eventhubs-spark_2.12/2.3.21"
+  }
+}
+
 # Permisos de acceso al cluster (poder attachear un cluster al notebook,...)
 resource "databricks_permissions" "cluster_permissions" {
   cluster_id = databricks_cluster.DBricks_cluster.id
