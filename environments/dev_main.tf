@@ -32,6 +32,7 @@ resource "azurerm_databricks_workspace" "DBricks" {
   }
 }
 
+
 provider "databricks" {
   host = azurerm_databricks_workspace.DBricks.workspace_url
 }
