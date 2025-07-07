@@ -3,7 +3,7 @@ name: Terraform plan
 on:
     push:
         branches:
-            - feature/res
+            - feature/workflows
 env:
     TF_WORKING_DIR: infra/environments
     AZURE_RESOURCE_GROUP_NAME: ProyectoDataStreaming 
