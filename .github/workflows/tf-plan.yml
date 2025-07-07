@@ -5,7 +5,7 @@ on:
         branches:
             - feature/workflows
 env:
-    TF_WORKING_DIR: infra/environments
+    TF_WORKING_DIR: ./infra/environments
     AZURE_RESOURCE_GROUP_NAME: ProyectoDataStreaming 
     AZURE_LOCATION: westeurope
     AZURE_USERNAME: ${{ secrets.AZURE_USERNAME }}
@@ -33,10 +33,10 @@ jobs:
       - name: Terraform Init
         id: init
         run: terraform init
-        working-directory: ${{ env.TF_WORKING_DIR }}/environments
+        working-directory: ${{ env.TF_WORKING_DIR }}
 
       - name: Terraform Plan
         id: plan
         run: terraform plan -no-color -out="tfplan"
-        working-directory: ${{ env.TF_WORKING_DIR }}/environments
+        working-directory: ${{ env.TF_WORKING_DIR }}
         continue-on-error: true
