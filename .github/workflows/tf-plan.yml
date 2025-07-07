@@ -11,7 +11,6 @@ env:
     AZURE_USERNAME: ${{ secrets.AZURE_USERNAME }}
     AZURE_PASSWORD: ${{ secrets.AZURE_PASSWORD }}
 
-
 jobs:
   terraform_deploy:
     runs-on: ubuntu-latest
