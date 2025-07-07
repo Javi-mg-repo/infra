@@ -18,6 +18,8 @@ jobs:
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
+        with:
+            path: .
 
       - name: Terraform-config
         uses: hashicorp/setup-terraform@v3
@@ -33,10 +35,12 @@ jobs:
       - name: Terraform Init
         id: init
         run: terraform init
-        working-directory: ${{ env.TF_WORKING_DIR }}
+        working-directory: ./infra/environments
+        # working-directory: ${{ env.TF_WORKING_DIR }}
 
       - name: Terraform Plan
         id: plan
         run: terraform plan -no-color -out="tfplan"
-        working-directory: ${{ env.TF_WORKING_DIR }}
+        working-directory: ./infra/environments
+        # working-directory: ${{ env.TF_WORKING_DIR }}
         continue-on-error: true
