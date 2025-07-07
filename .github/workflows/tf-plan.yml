@@ -1,14 +1,14 @@
 name: Terraform plan
 
 on:
-    push:
-        branches:
-            - feature/workflows
+  push:
+    branches:
+      - feature/workflows
 env:
-    AZURE_RESOURCE_GROUP_NAME: ProyectoDataStreaming 
-    AZURE_LOCATION: westeurope
-    AZURE_USERNAME: ${{ secrets.AZURE_USERNAME }}
-    AZURE_PASSWORD: ${{ secrets.AZURE_PASSWORD }}
+  AZURE_RESOURCE_GROUP_NAME: ProyectoDataStreaming
+  AZURE_LOCATION: westeurope
+  AZURE_USERNAME: ${{ secrets.AZURE_USERNAME }}
+  AZURE_PASSWORD: ${{ secrets.AZURE_PASSWORD }}
 
 jobs:
   terraform_deploy:
@@ -17,11 +17,18 @@ jobs:
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
+        with:
+          path: .
+
+      - name: Debug: List repository content
+        run: |
+          echo "Current working directory: $(pwd)"
+          ls -R .
 
       - name: Terraform-config
         uses: hashicorp/setup-terraform@v3
         with:
-          terraform_version: 1.8.x # Puedes especificar una versión específica de Terraform
+          terraform_version: 1.8.x
 
       - name: Log in to Azure with User Credentials
         run: |
@@ -31,61 +38,11 @@ jobs:
 
       - name: Terraform Init
         id: init
-        run: |
-          cd infra/environments
-          terraform init
+        run: terraform init
+        working-directory: ./infra/environments # Mantén esta ruta
 
       - name: Terraform Plan
         id: plan
-        run: |
-          cd infra/environments
-          terraform plan -no-color -out="tfplan"
+        run: terraform plan -no-color -out="tfplan"
+        working-directory: ./infra/environments # Mantén esta ruta
         continue-on-error: true
-
-
-# name: Terraform plan
-
-# on:
-#     push:
-#         branches:
-#             - feature/workflows
-# env:
-#     TF_WORKING_DIR: infra/environments
-#     AZURE_RESOURCE_GROUP_NAME: ProyectoDataStreaming 
-#     AZURE_LOCATION: westeurope
-#     AZURE_USERNAME: ${{ secrets.AZURE_USERNAME }}
-#     AZURE_PASSWORD: ${{ secrets.AZURE_PASSWORD }}
-
-# jobs:
-#   terraform_deploy:
-#     runs-on: ubuntu-latest
-
-#     steps:
-#       - name: Checkout repository
-#         uses: actions/checkout@v4
-#         with:
-#             path: .
-
-#       - name: Terraform-config
-#         uses: hashicorp/setup-terraform@v3
-#         with:
-#           terraform_version: 1.8.x # Puedes especificar una versión específica de Terraform
-
-#       - name: Log in to Azure with User Credentials
-#         run: |
-#           echo "Attempting to log in to Azure with provided credentials..."
-#           az login --username ${{ secrets.AZURE_USERNAME }} --password ${{ secrets.AZURE_PASSWORD }} --output none
-#           echo "Azure login successful."
-
-#       - name: Terraform Init
-#         id: init
-#         run: terraform init
-#         working-directory: ./infra/environments
-#         # working-directory: ${{ env.TF_WORKING_DIR }}
-
-#       - name: Terraform Plan
-#         id: plan
-#         run: terraform plan -no-color -out="tfplan"
-#         working-directory: ./infra/environments
-#         # working-directory: ${{ env.TF_WORKING_DIR }}
-#         continue-on-error: true
