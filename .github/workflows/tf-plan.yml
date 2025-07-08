@@ -39,10 +39,10 @@ jobs:
       - name: Terraform Init
         id: init
         run: terraform init
-        working-directory: ./infra/environments # Mantén esta ruta
+        working-directory: /environments # Mantén esta ruta
 
       - name: Terraform Plan
         id: plan
         run: terraform plan -no-color -out="tfplan"
-        working-directory: ./infra/environments # Mantén esta ruta
+        working-directory: /environments # Mantén esta ruta
         continue-on-error: true
