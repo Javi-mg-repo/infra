@@ -20,11 +20,6 @@ jobs:
         with:
           path: .
 
-      - name: Debug: List repository content
-        run: |
-          echo "Current working directory: $(pwd)"
-          ls -R .
-
       - name: Terraform-config
         uses: hashicorp/setup-terraform@v3
         with:
