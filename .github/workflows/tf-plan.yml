@@ -25,7 +25,7 @@ jobs:
         with:
           terraform_version: 1.8.x
 
-      - name: Log in to Azure with User Credentials
+      - name: Log in to Azure
         run: |
           echo "Attempting to log in to Azure with provided credentials..."
           az login --username ${{ secrets.AZURE_USERNAME }} --password ${{ secrets.AZURE_PASSWORD }} --output none
@@ -34,10 +34,10 @@ jobs:
       - name: Terraform Init
         id: init
         run: terraform init
-        working-directory: /environments # Mantén esta ruta
+        working-directory: ./environments
 
       - name: Terraform Plan
         id: plan
         run: terraform plan -no-color -out="tfplan"
-        working-directory: /environments # Mantén esta ruta
+        working-directory: ./environments
         continue-on-error: true
