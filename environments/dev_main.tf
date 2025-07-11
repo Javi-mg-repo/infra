@@ -72,3 +72,20 @@ resource "azurerm_container_registry" "acr" {
   sku                 = "Basic"
   admin_enabled       = true
 }
+
+# Event hub
+resource "azurerm_eventhub_namespace" "evhubwp" {
+  name                = "PDS-eventhubs"
+  location            = azurerm_resource_group.TFProyectoDataStreaming.location
+  resource_group_name = azurerm_resource_group.TFProyectoDataStreaming.name
+  sku                 = "Basic"  
+  capacity            = 1
+}
+
+resource "azurerm_eventhub" "eventhub" {
+  name                = "PDS-eventhub"
+  resource_group_name = azurerm_resource_group.TFProyectoDataStreaming.name
+  namespace_name      = azurerm_eventhub_namespace.evhubwp.name
+  partition_count     = 1
+  message_retention   = 1
+}
