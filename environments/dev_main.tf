@@ -1,28 +1,6 @@
-terraform {
-  required_version = ">= 0.14"
-  required_providers {
-    azurerm = {
-      source  = "hashicorp/azurerm"
-      version = "~> 3.1.0"
-    }
-    databricks = {
-      source  = "databricks/databricks"
-      version = "1.82.0"
-    }
-  }
-  backend "azurerm" {
-    resource_group_name  = "tfstate-rg"
-    storage_account_name = "datatfstatedl"
-    container_name       = "tfstate"
-    key                  = "dev.tfstate"
-  }
-}
-provider "azurerm" {
-  features {}
-}
 resource "azurerm_resource_group" "TFProyectoDataStreaming" {
   name     = "ProyectoDataStreaming"
-  location = "West Europe"
+  location = var.resource_group_location
 }
 resource "azurerm_databricks_workspace" "DBricks" {
   name                = "databricks-Datastreaming"
@@ -91,4 +69,3 @@ resource "azurerm_container_registry" "acr" {
   sku                 = "Basic"
   admin_enabled       = true
 }
-
