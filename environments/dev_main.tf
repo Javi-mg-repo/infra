@@ -66,7 +66,7 @@ resource "databricks_permissions" "cluster_permissions" {
 # Azure Container Registry
 
 resource "azurerm_container_registry" "acr" {
-  name                = "acrRepo"
+  name                = "acrRepoDataSP"
   resource_group_name = azurerm_resource_group.TFProyectoDataStreaming.name
   location            = azurerm_resource_group.TFProyectoDataStreaming.location
   sku                 = "Basic"
