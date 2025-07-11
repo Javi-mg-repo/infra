@@ -6,8 +6,6 @@ on:
       - feature/**
       - develop
   pull_request:
-env:
-  TF_WORKING_DIR: ./environments
 jobs:
   terraform-plan:
     name: Terraform Plan
@@ -29,6 +27,8 @@ jobs:
 
       - name: Terraform Init
         run: terraform init
+        working-directory: ./environments
 
       - name: Terraform Plan
         run: terraform plan
+        working-directory: ./environments
