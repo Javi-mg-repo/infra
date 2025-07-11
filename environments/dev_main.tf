@@ -11,6 +11,7 @@ resource "azurerm_databricks_workspace" "DBricks" {
     Environment = "development"
   }
 }
+
 provider "databricks" {
   host = azurerm_databricks_workspace.DBricks.workspace_url
 }
