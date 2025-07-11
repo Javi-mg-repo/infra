@@ -27,8 +27,7 @@ El objetivo principal de este repositorio es:
 
 ```
 ├── .github/workflows/
-│   └── main.yml        # Workflow de GitHub Actions para Terraform (plan, apply)
-├── modules/            
+│   └── main.yml        # Workflow de GitHub Actions para Terraform (plan, apply)          
 ├── environments/
 │   └── dev_main.tf     # Configuración específica para el entorno de desarrollo
 │

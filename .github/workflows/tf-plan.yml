@@ -1,9 +1,8 @@
 name: Terraform plan
-
 on:
   push:
     branches:
-      - feature/workflows
+      - feature/workf
 env:
   AZURE_RESOURCE_GROUP_NAME: ProyectoDataStreaming
   AZURE_LOCATION: westeurope

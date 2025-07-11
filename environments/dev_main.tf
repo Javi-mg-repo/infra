@@ -1,6 +1,5 @@
 terraform {
   required_version = ">= 0.14"
-
   required_providers {
     azurerm = {
       source  = "hashicorp/azurerm"
@@ -10,6 +9,12 @@ terraform {
       source  = "databricks/databricks"
       version = "1.82.0"
     }
+  }
+  backend "azurerm" {
+    resource_group_name  = "tfstate-rg"
+    storage_account_name = "datatfstatedl"
+    container_name       = "tfstate"
+    key                  = "dev.tfstate"
   }
 }
 provider "azurerm" {
@@ -77,5 +82,13 @@ resource "databricks_permissions" "cluster_permissions" {
     group_name       = "users"
     permission_level = "CAN_MANAGE"
   }
+}
+
+resource "azurerm_container_registry" "acr" {
+  name                = "acrRepo"
+  resource_group_name = azurerm_resource_group.TFProyectoDataStreaming.name
+  location            = azurerm_resource_group.TFProyectoDataStreaming.location
+  sku                 = "Basic"
+  admin_enabled       = true
 }
 
