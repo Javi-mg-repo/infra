@@ -80,14 +80,11 @@ resource "azurerm_eventhub_namespace" "evhubwp" {
   resource_group_name = azurerm_resource_group.TFProyectoDataStreaming.name
   sku                 = "Basic"  
   capacity            = 1
-
-  tags = {
-    environment = "Development"
-  }
 }
 
 resource "azurerm_eventhub" "eventhub" {
   name              = "PDS-eventhub"
+  resource_group_name = azurerm_resource_group.TFProyectoDataStreaming.name
   namespace_id      = azurerm_eventhub_namespace.evhubwp.id
   partition_count   = 1        
   message_retention = 1          
