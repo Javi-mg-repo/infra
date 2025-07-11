@@ -11,10 +11,7 @@ resource "azurerm_databricks_workspace" "DBricks" {
     Environment = "development"
   }
 }
-
-provider "databricks" {
-  host = azurerm_databricks_workspace.DBricks.workspace_url
-}
+data "azurerm_client_config" "current" {}
 resource "databricks_cluster" "DBricks_cluster" {
   cluster_name            = "DataStreamingCluster"
   spark_version           = "11.3.x-photon-scala2.12"
@@ -34,7 +31,6 @@ resource "databricks_cluster" "DBricks_cluster" {
 
 }
 # Dependencias del clúster
-
 resource "databricks_library" "example_library" {
   cluster_id = databricks_cluster.DBricks_cluster.id
   maven {
@@ -42,29 +38,23 @@ resource "databricks_library" "example_library" {
     repo        = "https://mvnrepository.com/artifact/com.microsoft.azure/azure-eventhubs-spark_2.12/2.3.21"
   }
 }
-
 # Permisos de acceso al cluster (poder attachear un cluster al notebook,...)
 resource "databricks_permissions" "cluster_permissions" {
   cluster_id = databricks_cluster.DBricks_cluster.id
-
   access_control {
     group_name       = "users"
     permission_level = "CAN_ATTACH_TO"
   }
-
   access_control {
     group_name       = "users"
     permission_level = "CAN_RESTART"
   }
-
   access_control {
     group_name       = "users"
     permission_level = "CAN_MANAGE"
   }
 }
-
 # Azure Container Registry
-
 resource "azurerm_container_registry" "acr" {
   name                = "acrRepoDataSP"
   resource_group_name = azurerm_resource_group.TFProyectoDataStreaming.name
@@ -72,7 +62,6 @@ resource "azurerm_container_registry" "acr" {
   sku                 = "Basic"
   admin_enabled       = true
 }
-
 # Event hub
 resource "azurerm_eventhub_namespace" "evhubwp" {
   name                = "PDS-eventhubs"
@@ -81,11 +70,24 @@ resource "azurerm_eventhub_namespace" "evhubwp" {
   sku                 = "Basic"  
   capacity            = 1
 }
-
 resource "azurerm_eventhub" "eventhub" {
   name                = "PDS-eventhub"
   resource_group_name = azurerm_resource_group.TFProyectoDataStreaming.name
   namespace_name      = azurerm_eventhub_namespace.evhubwp.name
   partition_count     = 1
   message_retention   = 1
+}
+resource "azurerm_key_vault" "keyvault" {
+  name                        = "kv-datastreaming"  # Debe ser único globalmente
+  location                    = azurerm_resource_group.TFProyectoDataStreaming.location
+  resource_group_name         = azurerm_resource_group.TFProyectoDataStreaming.name
+  tenant_id                   = data.azurerm_client_config.current.tenant_id
+  sku_name                    = "standard"
+
+  access_policy {
+    tenant_id = data.azurerm_client_config.current.tenant_id
+    object_id = data.azurerm_client_config.current.object_id
+
+    secret_permissions = ["Get", "List", "Set"]
+  }
 }
