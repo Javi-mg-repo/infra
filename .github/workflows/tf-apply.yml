@@ -35,7 +35,10 @@ jobs:
       - name: Terraform Plan
         run: terraform plan
         working-directory: ./environments
-
+      - name: Terraform Import
+        run: |
+          terraform import azurerm_key_vault_secret.eventhub_shared_key_secreto https://kv-datastreaming.vault.azure.net/secrets/EventHubSharedKey || echo "Already imported"
+        working-directory: ./environments
       - name: Terraform Apply
         run: terraform apply -auto-approve
         working-directory: ./environments
