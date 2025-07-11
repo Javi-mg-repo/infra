@@ -75,10 +75,10 @@ resource "azurerm_container_registry" "acr" {
 
 # Event hub
 resource "azurerm_eventhub_namespace" "evhubwp" {
-  name                = "testEventHubNamespace"
-  location            = azurerm_resource_group.evhubwp.location
-  resource_group_name = azurerm_resource_group.evhubwp.name
-  sku                 = "Basic"   # Cambiar a Basic para menos costo
+  name                = "PDS-eventhubs"
+  location            = azurerm_resource_group.TFProyectoDataStreaming.location
+  resource_group_name = azurerm_resource_group.TFProyectoDataStreaming.name
+  sku                 = "Basic"  
   capacity            = 1
 
   tags = {
@@ -87,8 +87,8 @@ resource "azurerm_eventhub_namespace" "evhubwp" {
 }
 
 resource "azurerm_eventhub" "eventhub" {
-  name              = "testEventHub"
-  namespace_id      = azurerm_eventhub_namespace.eventhub.id
-  partition_count   = 1           # Solo 1 partición para ahorrar
-  message_retention = 1           # mínimo 1 día
+  name              = "PDS-eventhub"
+  namespace_id      = azurerm_eventhub_namespace.evhubwp.id
+  partition_count   = 1        
+  message_retention = 1          
 }
