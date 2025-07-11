@@ -83,9 +83,9 @@ resource "azurerm_eventhub_namespace" "evhubwp" {
 }
 
 resource "azurerm_eventhub" "eventhub" {
-  name              = "PDS-eventhub"
+  name                = "PDS-eventhub"
   resource_group_name = azurerm_resource_group.TFProyectoDataStreaming.name
-  namespace_id      = azurerm_eventhub_namespace.evhubwp.id
-  partition_count   = 1        
-  message_retention = 1          
+  namespace_name      = azurerm_eventhub_namespace.evhubwp.name
+  partition_count     = 1
+  message_retention   = 1
 }
