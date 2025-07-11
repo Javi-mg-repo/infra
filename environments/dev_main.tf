@@ -77,8 +77,16 @@ resource "azurerm_eventhub" "eventhub" {
   partition_count     = 1
   message_retention   = 1
 }
+resource "azurerm_eventhub_namespace_authorization_rule" "eh_rule" {
+  name                = "SharedAccessKey"
+  namespace_name      = azurerm_eventhub_namespace.evhubwp.name
+  resource_group_name = azurerm_resource_group.TFProyectoDataStreaming.name
+  listen              = true
+  send                = true
+  manage              = true 
+}
 resource "azurerm_key_vault" "keyvault" {
-  name                        = "kv-datastreaming"  # Debe ser único globalmente
+  name                        = "kv-datastreaming" 
   location                    = azurerm_resource_group.TFProyectoDataStreaming.location
   resource_group_name         = azurerm_resource_group.TFProyectoDataStreaming.name
   tenant_id                   = data.azurerm_client_config.current.tenant_id
@@ -98,4 +106,10 @@ resource "databricks_secret_scope" "kv_scope" {
     dns_name    = azurerm_key_vault.keyvault.vault_uri
     resource_id = azurerm_key_vault.keyvault.id
   }
+}
+resource "azurerm_key_vault_secret" "eventhub_shared_key_secreto" {
+  name         = "EventHubSharedKey"
+  value        = azurerm_eventhub_namespace_authorization_rule.eh_rule.primary_key
+  key_vault_id = azurerm_key_vault.keyvault.id
+  content_type = "text/plain"
 }
