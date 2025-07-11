@@ -1,27 +1,7 @@
-terraform {
-  required_version = ">= 0.14"
-
-  required_providers {
-    azurerm = {
-      source  = "hashicorp/azurerm"
-      version = "~> 3.1.0"
-    }
-    databricks = {
-      source  = "databricks/databricks"
-      version = "1.82.0"
-    }
-  }
-}
-
-provider "azurerm" {
-  features {}
-}
-
 resource "azurerm_resource_group" "TFProyectoDataStreaming" {
   name     = "ProyectoDataStreaming"
-  location = "West Europe"
+  location = var.resource_group_location
 }
-
 resource "azurerm_databricks_workspace" "DBricks" {
   name                = "databricks-Datastreaming"
   resource_group_name = azurerm_resource_group.TFProyectoDataStreaming.name
@@ -53,13 +33,22 @@ resource "databricks_cluster" "DBricks_cluster" {
   }
 
 }
+# Dependencias del clúster
+
+resource "databricks_library" "example_library" {
+  cluster_id = databricks_cluster.DBricks_cluster.id
+  maven {
+    coordinates = "com.microsoft.azure:azure-eventhubs-spark_2.12:2.3.21"
+    repo        = "https://mvnrepository.com/artifact/com.microsoft.azure/azure-eventhubs-spark_2.12/2.3.21"
+  }
+}
 
 # Permisos de acceso al cluster (poder attachear un cluster al notebook,...)
 resource "databricks_permissions" "cluster_permissions" {
   cluster_id = databricks_cluster.DBricks_cluster.id
 
   access_control {
-    group_name       = "users"  # grupo "users" incluye a todos los usuarios del workspace
+    group_name       = "users"
     permission_level = "CAN_ATTACH_TO"
   }
 
@@ -74,3 +63,12 @@ resource "databricks_permissions" "cluster_permissions" {
   }
 }
 
+# Azure Container Registry
+
+resource "azurerm_container_registry" "acr" {
+  name                = "acrRepo"
+  resource_group_name = azurerm_resource_group.TFProyectoDataStreaming.name
+  location            = azurerm_resource_group.TFProyectoDataStreaming.location
+  sku                 = "Basic"
+  admin_enabled       = true
+}
