@@ -91,3 +91,11 @@ resource "azurerm_key_vault" "keyvault" {
     secret_permissions = ["Get", "List", "Set"]
   }
 }
+resource "databricks_secret_scope" "kv_scope" {
+  name = "kv-scope"
+
+  keyvault_metadata {
+    dns_name    = azurerm_key_vault.kv.vault_uri
+    resource_id = azurerm_key_vault.kv.id
+  }
+}
