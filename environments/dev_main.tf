@@ -98,13 +98,6 @@ resource "azurerm_key_vault" "keyvault" {
 
     secret_permissions = ["Get", "List", "Set"]
   }
-  access_policy {
-    tenant_id = data.azurerm_client_config.current.tenant_id # El mismo tenant
-    object_id = azurerm_databricks_workspace.DBricks.identity[0].principal_id
-
-    # Databricks solo necesita Get y List para leer secretos
-    secret_permissions = ["Get", "List"]
-  }
 }
 resource "databricks_secret_scope" "kv_scope" {
   name = "kv-scope"
