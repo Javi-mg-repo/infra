@@ -11,7 +11,7 @@ resource "azurerm_container_group" "aci" {
     memory = "1.5"
 
     ports {
-      port     = 8080
+      port     = 8000
       protocol = "TCP"
     }
     environment_variables = {
