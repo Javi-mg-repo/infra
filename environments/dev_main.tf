@@ -98,13 +98,13 @@ resource "azurerm_key_vault" "keyvault" {
 
     secret_permissions = ["Get", "List", "Set"]
   }
-}
-resource "azurerm_key_vault_access_policy" "databricks_access" {
-  key_vault_id = azurerm_key_vault.keyvault.id
-  tenant_id    = data.azurerm_client_config.current.tenant_id
-  object_id    = data.azurerm_databricks_workspace.DBricks.workspace_managed_identity.object_id
+  access_policy {
+    tenant_id = data.azurerm_client_config.current.tenant_id # El mismo tenant
+    object_id = azurerm_databricks_workspace.DBricks.managed_resource_group_id # <-- ID de la MI del workspace de Databricks
 
-  secret_permissions = ["Get", "List"]
+    # Databricks solo necesita Get y List para leer secretos
+    secret_permissions = ["Get", "List"]
+  }
 }
 resource "databricks_secret_scope" "kv_scope" {
   name = "kv-scope"
@@ -120,10 +120,3 @@ resource "databricks_secret_scope" "kv_scope" {
 #   key_vault_id = azurerm_key_vault.keyvault.id
 #   content_type = "text/plain"
 # }
-resource "azurerm_key_vault_access_policy" "databricks_access" {
-  key_vault_id = azurerm_key_vault.keyvault.id
-  tenant_id    = data.azurerm_client_config.current.tenant_id
-  object_id    = data.azurerm_databricks_workspace.DBricks.workspace_managed_identity.object_id
-
-  secret_permissions = ["Get", "List"]
-}
