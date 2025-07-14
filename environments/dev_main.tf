@@ -100,7 +100,7 @@ resource "azurerm_key_vault" "keyvault" {
   }
   access_policy {
     tenant_id = data.azurerm_client_config.current.tenant_id # El mismo tenant
-    object_id = azurerm_databricks_workspace.DBricks.managed_resource_group_id # <-- ID de la MI del workspace de Databricks
+    object_id = azurerm_databricks_workspace.DBricks.identity[0].principal_id
 
     # Databricks solo necesita Get y List para leer secretos
     secret_permissions = ["Get", "List"]
