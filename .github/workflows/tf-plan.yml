@@ -6,17 +6,21 @@ on:
       - feature/**
 
 jobs:
-  terraform-plan:
+  terraform-plan: 
     name: Terraform Plan
     runs-on: ubuntu-latest
     env:
-      ARM_CLIENT_ID:       ${{ fromJson(secrets.AZURE_CREDENTIALS).clientId }}
-      ARM_CLIENT_SECRET:   ${{ fromJson(secrets.AZURE_CREDENTIALS).clientSecret }}
-      ARM_TENANT_ID:       ${{ fromJson(secrets.AZURE_CREDENTIALS).tenantId }}
-      ARM_SUBSCRIPTION_ID: ${{ fromJson(secrets.AZURE_CREDENTIALS).subscriptionId }}
+          ARM_CLIENT_ID:       ${{ fromJson(secrets.AZURE_CREDENTIALS).clientId }}
+          ARM_CLIENT_SECRET:   ${{ fromJson(secrets.AZURE_CREDENTIALS).clientSecret }}
+          ARM_TENANT_ID:       ${{ fromJson(secrets.AZURE_CREDENTIALS).tenantId }}
+          ARM_SUBSCRIPTION_ID: ${{ fromJson(secrets.AZURE_CREDENTIALS).subscriptionId }}
 
-      TF_VAR_acr_username: ${{ secrets.ACR_USER }}
-      TF_VAR_acr_password: ${{ secrets.ACR_PASS }}
+          TF_VAR_namespace: ${{ secrets.NAMESPACE }}
+          TF_VAR_shared_access_key_name: ${{ secrets.SHARED_ACCESS_KEY_NAME }}
+          TF_VAR_shared_access_key: ${{ secrets.SHARED_ACCESS_KEY }}
+          TF_VAR_entity_path: ${{ secrets.ENTITY_PATH }}
+          TF_VAR_acr_username: ${{ secrets.ACR_USER }}
+          TF_VAR_acr_password: ${{ secrets.ACR_PASS }}
     steps:
       - name: Checkout code
         uses: actions/checkout@v4
