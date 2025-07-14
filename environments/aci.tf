@@ -14,6 +14,12 @@ resource "azurerm_container_group" "aci" {
       port     = 8080
       protocol = "TCP"
     }
+    environment_variables = {
+      NameSpace           = var.namespace
+      SharedAccessKeyName = var.shared_access_key_name
+      SharedAccessKey     = var.shared_access_key
+      EntityPath          = var.entity_path
+    }
   }
 
   ip_address_type = "Public"
