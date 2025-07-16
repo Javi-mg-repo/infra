@@ -22,6 +22,18 @@ resource "azurerm_container_group" "aci" {
     }
   }
 
+  container {
+    name   = "grafana-proyecto"
+    image  = "grafana/grafana:main-ubuntu"
+    cpu    = "0.5"
+    memory = "1.5"
+
+    ports {
+      port     = 3000
+      protocol = "TCP"
+    }
+  }
+
   ip_address_type = "Public"
   dns_name_label  = "aci-ds-${random_id.dns_suffix.hex}"
 
