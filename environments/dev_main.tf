@@ -103,14 +103,14 @@ resource "azurerm_key_vault_access_policy" "this" {
   secret_permissions = ["Get", "List"]
 }
 
-# resource "databricks_secret_scope" "kv_scope" {
-#   name = "kv-scope"
+resource "databricks_secret_scope" "kv_scope" {
+  name = "kv-scope2"
 
-#   keyvault_metadata {
-#     dns_name    = azurerm_key_vault.keyvault.vault_uri
-#     resource_id = azurerm_key_vault.keyvault.id
-#   }
-# }
+  keyvault_metadata {
+    dns_name    = azurerm_key_vault.keyvault.vault_uri
+    resource_id = azurerm_key_vault.keyvault.id
+  }
+}
 # resource "azurerm_key_vault_secret" "eventhub_shared_key_secreto" {
 #   name         = "EventHubSharedKey"
 #   value        = azurerm_eventhub_namespace_authorization_rule.eh_rule.primary_key
