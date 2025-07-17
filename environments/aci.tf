@@ -1,3 +1,21 @@
+resource "random_id" "dns_suffix" {
+  byte_length = 4
+}
+
+resource "azurerm_storage_account" "grafanalmac" {
+ name                     = "grafanavoldl"  
+ resource_group_name      = azurerm_resource_group.TFProyectoDataStreaming.name
+ location                 = azurerm_resource_group.TFProyectoDataStreaming.location
+ account_tier             = "Standard"            
+ account_replication_type = "LRS"                   
+}
+
+resource "azurerm_storage_share" "fileshare" {
+ name                 = "grafanadashboards"  
+ storage_account_name = azurerm_storage_account.grafanalmac.name
+ quota                = 50               
+}
+
 resource "azurerm_container_group" "aci" {
   name                = "aci-datastreaming"
   location            = azurerm_resource_group.TFProyectoDataStreaming.location
@@ -32,6 +50,13 @@ resource "azurerm_container_group" "aci" {
       port     = 3000
       protocol = "TCP"
     }
+
+    volume {
+      name       = "grafanafileshare"  # debe coincidir con el nombre del volumen declarado abajo
+      mount_path = "/var/lib/grafana"
+      read_only  = false
+      share_name = azurerm_storage_share.fileshare.name
+    }
   }
 
   ip_address_type = "Public"
@@ -42,8 +67,7 @@ resource "azurerm_container_group" "aci" {
   username = var.acr_username
   password = var.acr_password
   }
+
 }
 
-resource "random_id" "dns_suffix" {
-  byte_length = 4
-}
+
