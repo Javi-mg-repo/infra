@@ -56,6 +56,9 @@ resource "azurerm_container_group" "aci" {
       mount_path = "/var/lib/grafana"
       read_only  = false
       share_name = azurerm_storage_share.fileshare.name
+
+      storage_account_name = azurerm_storage_account.grafanalmac.name
+      storage_account_key  = azurerm_storage_account.grafanalmac.primary_access_key
     }
   }
 
