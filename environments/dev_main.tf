@@ -113,25 +113,25 @@ resource "databricks_secret_scope" "kv_scope" {
   }
 }
 resource "azurerm_key_vault_secret" "secretoSAK" {
-  name         = "Shared_Access_key"
+  name         = "SharedAccessKey"
   value        = var.shared_access_key
   key_vault_id = azurerm_key_vault.keyvault.id
 }
 
 resource "azurerm_key_vault_secret" "secretoSAKN" {
-  name         = "Shared_Access_key_name"
+  name         = "SharedAccessKeyname"
   value        = var.shared_access_key_name
   key_vault_id = azurerm_key_vault.keyvault.id
 }
 
 resource "azurerm_key_vault_secret" "secretoEP" {
-  name         = "entity_path"
+  name         = "EntityPath"
   value        = var.entity_path
   key_vault_id = azurerm_key_vault.keyvault.id
 }
 
 resource "azurerm_key_vault_secret" "secretoNS" {
-  name         = "namespace"
+  name         = "NameSpace"
   value        = var.namespace
   key_vault_id = azurerm_key_vault.keyvault.id
 }
