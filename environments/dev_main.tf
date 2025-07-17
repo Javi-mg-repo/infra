@@ -112,6 +112,30 @@ resource "databricks_secret_scope" "kv_scope" {
     resource_id = azurerm_key_vault.keyvault.id
   }
 }
+resource "azurerm_key_vault_secret" "secreto1" {
+  name         = "Shared_Access_key"
+  value        = var.shared_access_key
+  key_vault_id = azurerm_key_vault.keyvault.id
+}
+
+resource "azurerm_key_vault_secret" "secreto2" {
+  name         = "Shared_Access_key_name"
+  value        = var.shared_access_key_name
+  key_vault_id = azurerm_key_vault.keyvault.id
+}
+
+resource "azurerm_key_vault_secret" "secreto3" {
+  name         = "entity_path"
+  value        = var.entity_path
+  key_vault_id = azurerm_key_vault.keyvault.id
+}
+
+resource "azurerm_key_vault_secret" "secreto4" {
+  name         = "namespace"
+  value        = var.namespace
+  key_vault_id = azurerm_key_vault.keyvault.id
+}
+
 # resource "azurerm_key_vault_secret" "eventhub_shared_key_secreto" {
 #   name         = "EventHubSharedKey"
 #   value        = azurerm_eventhub_namespace_authorization_rule.eh_rule.primary_key
