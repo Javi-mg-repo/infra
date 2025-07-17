@@ -69,6 +69,7 @@ resource "azurerm_eventhub_namespace" "evhubwp" {
   resource_group_name = azurerm_resource_group.TFProyectoDataStreaming.name
   sku                 = "Standard" 
   capacity            = 1
+  zone_redundant      = true
 }
 resource "azurerm_eventhub" "eventhub" {
   name                = "PDS-eventhub"
