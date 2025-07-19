@@ -1,6 +1,6 @@
-# resource "random_id" "dns_suffix" {
-#   byte_length = 4
-# }
+resource "random_id" "dns_suffix" {
+    byte_length = 4
+}
 
 # resource "azurerm_storage_account" "grafanalmac" {
 #  name                     = "grafanavoldl"  

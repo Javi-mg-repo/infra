@@ -17,6 +17,8 @@ terraform {
     key                  = "dev.tfstate"
   }
 }
+provider "random" {}
+
 provider "azurerm" {
   features {}
 }
