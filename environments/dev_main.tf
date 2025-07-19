@@ -40,10 +40,6 @@ resource "databricks_library" "example_library" {
   maven {
     coordinates = "com.microsoft.azure:azure-eventhubs-spark_2.12:2.3.21"
   }
-
-  depends_on = [
-    databricks_cluster.DBricks_cluster
-  ]
 }
 
 # Permisos de acceso al cluster (poder attachear un cluster al notebook,...)
