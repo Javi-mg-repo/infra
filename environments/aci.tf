@@ -3,7 +3,7 @@ resource "random_id" "dns_suffix" {
 }
 
 resource "azurerm_storage_account" "grafanalmac" {
- name                     = "grafanavoldl"  
+ name                     = "grafanavoldl${random_id.dns_suffix.hex}"  
  resource_group_name      = azurerm_resource_group.TFProyectoDataStreaming.name
  location                 = azurerm_resource_group.TFProyectoDataStreaming.location
  account_tier             = "Standard"            
