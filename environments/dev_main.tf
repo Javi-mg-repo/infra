@@ -75,7 +75,6 @@ resource "azurerm_eventhub_namespace" "evhubwp" {
   resource_group_name = azurerm_resource_group.TFProyectoDataStreaming.name
   sku                 = "Basic" 
   capacity            = 1
-  zone_redundant      = true
 }
 
 resource "azurerm_eventhub" "eventhub" {
