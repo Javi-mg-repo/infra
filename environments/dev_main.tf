@@ -35,7 +35,7 @@ resource "databricks_cluster" "DBricks_cluster" {
 }
 
 # Dependencias del clúster
-resource "databricks_library" "eventhub_library" {
+resource "databricks_library" "example_library" {
   cluster_id = databricks_cluster.DBricks_cluster.id
   maven {
     coordinates = "com.microsoft.azure:azure-eventhubs-spark_2.12:2.3.21"
