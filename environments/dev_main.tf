@@ -2,6 +2,7 @@ resource "azurerm_resource_group" "TFProyectoDataStreaming" {
   name     = "ProyectoDataStreaming"
   location = var.resource_group_location
 }
+
 resource "azurerm_databricks_workspace" "DBricks" {
   name                = "databricks-Datastreaming"
   resource_group_name = azurerm_resource_group.TFProyectoDataStreaming.name
@@ -11,7 +12,9 @@ resource "azurerm_databricks_workspace" "DBricks" {
     Environment = "development"
   }
 }
+
 data "azurerm_client_config" "current" {}
+
 resource "databricks_cluster" "DBricks_cluster" {
   cluster_name            = "DataStreamingCluster"
   spark_version           = "11.3.x-photon-scala2.12"
@@ -28,8 +31,8 @@ resource "databricks_cluster" "DBricks_cluster" {
     "spark.ui.prometheus.enabled"      = "true"
     "spark.metrics.namespace"          = "spark-session"
   }
-
 }
+
 # Dependencias del clúster
 resource "databricks_library" "example_library" {
   cluster_id = databricks_cluster.DBricks_cluster.id
@@ -38,6 +41,7 @@ resource "databricks_library" "example_library" {
     repo        = "https://mvnrepository.com/artifact/com.microsoft.azure/azure-eventhubs-spark_2.12/2.3.21"
   }
 }
+
 # Permisos de acceso al cluster (poder attachear un cluster al notebook,...)
 resource "databricks_permissions" "cluster_permissions" {
   cluster_id = databricks_cluster.DBricks_cluster.id
@@ -54,6 +58,7 @@ resource "databricks_permissions" "cluster_permissions" {
     permission_level = "CAN_MANAGE"
   }
 }
+
 # Azure Container Registry
 resource "azurerm_container_registry" "acr" {
   name                = "acrRepoDataSP"
@@ -62,15 +67,17 @@ resource "azurerm_container_registry" "acr" {
   sku                 = "Basic"
   admin_enabled       = true
 }
+
 # Event hub
 resource "azurerm_eventhub_namespace" "evhubwp" {
   name                = "PDS-eventhubs"
   location            = azurerm_resource_group.TFProyectoDataStreaming.location
   resource_group_name = azurerm_resource_group.TFProyectoDataStreaming.name
-  sku                 = "Premium" 
+  sku                 = "Basic" 
   capacity            = 1
   zone_redundant      = true
 }
+
 resource "azurerm_eventhub" "eventhub" {
   name                = "PDS-eventhub"
   resource_group_name = azurerm_resource_group.TFProyectoDataStreaming.name
@@ -78,6 +85,7 @@ resource "azurerm_eventhub" "eventhub" {
   partition_count     = 2
   message_retention   = 1
 }
+
 resource "azurerm_eventhub_namespace_authorization_rule" "eh_rule" {
   name                = "SharedAccessKey"
   namespace_name      = azurerm_eventhub_namespace.evhubwp.name
@@ -86,6 +94,7 @@ resource "azurerm_eventhub_namespace_authorization_rule" "eh_rule" {
   send                = true
   manage              = true 
 }
+
 resource "azurerm_key_vault" "keyvault" {
   name                        = "kv-datastreaming" 
   location                    = azurerm_resource_group.TFProyectoDataStreaming.location
@@ -105,17 +114,12 @@ resource "azurerm_key_vault_access_policy" "this" {
 }
 
 resource "databricks_secret_scope" "kv_scope" {
-  name = "kv-scope2"
+  name = "kv-scope"
 
   keyvault_metadata {
     dns_name    = azurerm_key_vault.keyvault.vault_uri
     resource_id = azurerm_key_vault.keyvault.id
   }
-}
-resource "azurerm_key_vault_secret" "secretoSAK" {
-  name         = "SharedAccessKey"
-  value        = var.shared_access_key
-  key_vault_id = azurerm_key_vault.keyvault.id
 }
 
 resource "azurerm_key_vault_secret" "secretoSAKN" {
@@ -136,9 +140,9 @@ resource "azurerm_key_vault_secret" "secretoNS" {
   key_vault_id = azurerm_key_vault.keyvault.id
 }
 
-# resource "azurerm_key_vault_secret" "eventhub_shared_key_secreto" {
-#   name         = "EventHubSharedKey"
-#   value        = azurerm_eventhub_namespace_authorization_rule.eh_rule.primary_key
-#   key_vault_id = azurerm_key_vault.keyvault.id
-#   content_type = "text/plain"
-# }
+resource "azurerm_key_vault_secret" "eventhub_shared_key_secreto" {
+name         = "SharedAccessKey"
+value        = azurerm_eventhub_namespace_authorization_rule.eh_rule.primary_key
+key_vault_id = azurerm_key_vault.keyvault.id
+content_type = "text/plain"
+}
