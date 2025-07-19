@@ -109,7 +109,7 @@ resource "azurerm_key_vault_access_policy" "this" {
   object_id          = data.azurerm_client_config.current.object_id
 
   key_permissions    = ["Get", "List"]
-  secret_permissions = ["Get", "Set" ,"List"]
+  secret_permissions = ["Get", "Set", "List"]
 }
 
 resource "databricks_secret_scope" "kv_scope" {
@@ -119,29 +119,40 @@ resource "databricks_secret_scope" "kv_scope" {
     dns_name    = azurerm_key_vault.keyvault.vault_uri
     resource_id = azurerm_key_vault.keyvault.id
   }
+
+  depends_on = [azurerm_key_vault_access_policy.this]
 }
 
 resource "azurerm_key_vault_secret" "secretoSAKN" {
   name         = "SharedAccessKeyname"
   value        = var.shared_access_key_name
   key_vault_id = azurerm_key_vault.keyvault.id
+
+  depends_on = [azurerm_key_vault_access_policy.this]
 }
 
 resource "azurerm_key_vault_secret" "secretoEP" {
   name         = "EntityPath"
   value        = var.entity_path
   key_vault_id = azurerm_key_vault.keyvault.id
+
+  depends_on = [azurerm_key_vault_access_policy.this]
 }
 
 resource "azurerm_key_vault_secret" "secretoNS" {
   name         = "NameSpace"
   value        = var.namespace
   key_vault_id = azurerm_key_vault.keyvault.id
+
+  depends_on = [azurerm_key_vault_access_policy.this]
 }
 
 resource "azurerm_key_vault_secret" "eventhub_shared_key_secreto" {
-name         = "SharedAccessKey"
-value        = azurerm_eventhub_namespace_authorization_rule.eh_rule.primary_key
-key_vault_id = azurerm_key_vault.keyvault.id
-content_type = "text/plain"
+  name         = "SharedAccessKey"
+  value        = azurerm_eventhub_namespace_authorization_rule.eh_rule.primary_key
+  key_vault_id = azurerm_key_vault.keyvault.id
+  content_type = "text/plain"
+
+  depends_on = [azurerm_key_vault_access_policy.this]
 }
+
