@@ -1,5 +1,5 @@
 resource "random_id" "dns_suffix" {
-    byte_length = 4
+    byte_length = 2
 }
 
 # resource "azurerm_storage_account" "grafanalmac" {
