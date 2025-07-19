@@ -112,16 +112,16 @@ resource "azurerm_key_vault_access_policy" "this" {
   secret_permissions = ["Get", "Set", "List"]
 }
 
-# resource "databricks_secret_scope" "kv_scope" {
-#   name = "kv-scope"
+resource "databricks_secret_scope" "kv_scope" {
+  name = "kv-scope"
 
-#   keyvault_metadata {
-#     dns_name    = azurerm_key_vault.keyvault.vault_uri
-#     resource_id = azurerm_key_vault.keyvault.id
-#   }
+  keyvault_metadata {
+    dns_name    = azurerm_key_vault.keyvault.vault_uri
+    resource_id = azurerm_key_vault.keyvault.id
+  }
 
-#   depends_on = [azurerm_key_vault_access_policy.this]
-# }
+  depends_on = [azurerm_key_vault_access_policy.this]
+}
 
 resource "azurerm_key_vault_secret" "secretoSAKN" {
   name         = "SharedAccessKeyname"
