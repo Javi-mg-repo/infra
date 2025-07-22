@@ -53,7 +53,7 @@ container {
 
     environment_variables = {
         GF_SECURITY_ALLOW_EMBEDDING = "true"
-        GF_INSTALL_PLUGINS = "databricks-databricks-datasource"
+        GF_INSTALL_PLUGINS = "grafana-databricks-datasource"
     }
 
     volume {
