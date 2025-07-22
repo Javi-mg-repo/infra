@@ -53,6 +53,7 @@ container {
 
     environment_variables = {
         GF_SECURITY_ALLOW_EMBEDDING = "true"
+        GF_INSTALL_PLUGINS = "databricks-databricks-datasource"
     }
 
     volume {
@@ -64,7 +65,7 @@ container {
         storage_account_name = azurerm_storage_account.grafanalmac.name
         storage_account_key  = azurerm_storage_account.grafanalmac.primary_access_key
         }
-        }
+    }
 
         ip_address_type = "Public"
         dns_name_label  = "aci-ds-${random_id.dns_suffix.hex}"
