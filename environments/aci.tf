@@ -51,6 +51,10 @@ container {
         protocol = "TCP"
     }
 
+    environment_variables = {
+        GF_SECURITY_ALLOW_EMBEDDING = "true"
+    }
+
     volume {
         name       = "grafanafileshare"  
         mount_path = "/var/lib/grafana"
