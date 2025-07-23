@@ -24,7 +24,7 @@ resource "azurerm_container_group" "aci" {
 
 container {
     name   = "api-futbol"
-    image  = "${azurerm_container_registry.acr.login_server}/api-football:latest"
+    image  = "${azurerm_container_registry.acr.login_server}/api-football:v1"
     cpu    = "0.5"
     memory = "1.5"
 
