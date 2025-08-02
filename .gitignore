@@ -2,3 +2,25 @@ terraform.tfstate
 terraform.tfstate.backup
 .terraform/
 *.terraform.lock.hcl
+
+# Archivos y carpetas específicos de macOS
+.DS_Store
+.AppleDouble
+.LSOverride
+
+# Archivos de metadatos de Spotlight
+.Spotlight-V100
+
+# Archivos de metadatos de iconos
+.Icon?
+
+# Archivos de Thumbs
+._*
+
+# Archivos temporales de macOS
+.TemporaryItems
+.Trashes
+.fseventsd
+
+# Archivos de almacenamiento de atributos extendidos
+*.AppleDouble
